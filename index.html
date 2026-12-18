@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Seis Irmãos Burger — Esmagado. Empilhado. Selado.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio"><b>6</b><span>Seis Irmãos<small>Burger • Smash</small></span></a>
+    <nav>
+      <a href="#camadas">Camadas</a><a href="#cardapio">Cardápio</a><a href="#caixa">Na caixa</a>
+      <a href="#selagem">Selagem</a><a href="#historia">História</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Abrir meu pedido">Meu pedido <span class="count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<!-- ABERTURA -->
+<div class="hero" id="inicio">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-ghost" aria-hidden="true">Seis Irmãos</div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="tag">🔥 Chapa a 245°C • Ponta Grossa, PR</span>
+      <h1 class="display">
+        <span class="line"><span>Esmagado<i>.</i></span></span>
+        <span class="line"><span>Empilhado<i>.</i></span></span>
+        <span class="line"><span>Selado<i>.</i></span></span>
+      </h1>
+      <p>Dois smash prensados na chapa fervente até a borda ficar crocante, queijo americano derretendo por cima, picles da casa e molho secreto no brioche tostado. Nada de burger básico.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#cardapio">Ver o cardápio ↓</a>
+        <a class="btn ghost" href="#montar">Montar o meu</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>245<em>°C</em></b><span>Temperatura da chapa</span></div>
+        <div><b>90<em>s</em></b><span>De selagem</span></div>
+        <div><b>2<em>×</em></b><span>Smash por burger</span></div>
+      </div>
+    </div>
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-ring" aria-hidden="true"></div>
+      <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
+      <img class="hero-img" id="heroImg" src="hero.jpg" alt="Smash burger duplo com queijo derretendo, picles e molho no brioche">
+      <div class="hero-badge"><b>O Duplo</b><span>o queridinho da casa • R$ 36,90</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Role e veja cada camada</div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</div>
+
+<!-- 01 CAMADAS -->
+<section class="layers-sec" id="camadas">
+  <div class="layers-pin" id="layersPin">
+    <div class="layers-sticky">
+      <div class="wrap layers-grid">
+        <div class="layers-copy">
+          <span class="eyebrow">01 — Cada camada</span>
+          <h2 class="display">Anatomia<br>do smash</h2>
+          <p>Continue rolando: o burger se abre camada por camada, do brioche tostado na manteiga até a base que segura tudo sem desmontar.</p>
+          <div class="temp"><b><span id="tempNum">25</span>°C</b><span>e subindo até selar</span></div>
+        </div>
+        <div class="stack" id="stack" aria-hidden="true">
+          <div class="layer bun-top"></div>
+          <div class="layer pickles"><i></i><i></i><i></i></div>
+          <div class="layer cheese"></div>
+          <div class="layer patty p1"></div>
+          <div class="layer cheese c2"></div>
+          <div class="layer patty p2"></div>
+          <div class="layer bun-bottom"></div>
+        </div>
+        <div class="layer-labels" id="layerLabels">
+          <div class="layer-label"><b>Brioche tostado</b><span>Selado na manteiga, macio por dentro.</span></div>
+          <div class="layer-label"><b>Picles da casa</b><span>Ácido na medida pra cortar a gordura.</span></div>
+          <div class="layer-label"><b>Queijo americano</b><span>Derrete e abraça cada smash.</span></div>
+          <div class="layer-label"><b>Primeiro smash</b><span>Borda crocante, centro suculento.</span></div>
+          <div class="layer-label"><b>Segundo smash</b><span>Dobro de crosta, dobro de sabor.</span></div>
+          <div class="layer-label"><b>Base + molho</b><span>Molho secreto dos seis irmãos.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CARDÁPIO -->
+<section id="cardapio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <div><span class="eyebrow">Monte seu burger</span><h2 class="display">O cardápio</h2></div>
+      <p>Os clássicos da casa, todos com smash prensado na hora. Toque em adicionar e monte seu pedido.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="chip active" data-f="todos">Todos</button>
+      <button class="chip" data-f="burgers">Burgers</button>
+      <button class="chip" data-f="acomp">Acompanhamentos</button>
+      <button class="chip" data-f="combos">Combos</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <div class="builder reveal" id="montar">
+      <div>
+        <span class="eyebrow">Do seu jeito</span>
+        <h3 class="display">Monte seu burger</h3>
+        <p class="sub">Escolha quantos smash, o queijo e os extras. A pilha cresce na tela e o preço acompanha.</p>
+        <div class="opt-group"><span>Quantos smash?</span>
+          <div class="opts" id="smashOpts">
+            <button class="opt" data-v="1">1 smash</button>
+            <button class="opt sel" data-v="2">2 smash <small>+R$ 8</small></button>
+            <button class="opt" data-v="3">3 smash <small>+R$ 16</small></button>
+          </div>
+        </div>
+        <div class="opt-group"><span>Extras</span>
+          <div class="opts" id="extraOpts">
+            <button class="opt" data-k="bacon" data-p="7">Bacon crocante <small>+R$ 7</small></button>
+            <button class="opt" data-k="cebola" data-p="4">Cebola caramelizada <small>+R$ 4</small></button>
+            <button class="opt" data-k="ovo" data-p="5">Ovo caipira <small>+R$ 5</small></button>
+            <button class="opt sel" data-k="picles" data-p="0">Picles da casa <small>incluído</small></button>
+            <button class="opt sel" data-k="molho" data-p="3">Molho secreto <small>+R$ 3</small></button>
+          </div>
+        </div>
+        <div class="builder-total">
+          <div><b id="builderPrice">R$ 36,90</b><br><span id="builderDesc">2 smash • queijo americano • picles • molho secreto</span></div>
+          <button class="btn" id="addCustom">Adicionar ao pedido</button>
+        </div>
+      </div>
+      <div class="mini-stage"><div class="mini-stack" id="miniStack" aria-hidden="true"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 NA CAIXA -->
+<section id="caixa" style="background:var(--bg2)">
+  <div class="wrap split">
+    <figure class="ph reveal"><img src="caixa.webp" alt="Burger com bacon e queijo derretido na caixa, com batatas rústicas" data-parallax="0.08">
+      <figcaption><small>03 — Na caixa</small>Chega fumegando</figcaption></figure>
+    <div class="reveal">
+      <span class="eyebrow">03 — Na caixa</span>
+      <h2 class="display">Selado aqui,<br>aberto aí</h2>
+      <p>A caixa foi desenhada pra segurar o vapor sem murchar o brioche: o burger viaja quente, o queijo continua derretido e a batata rústica chega crocante.</p>
+      <div class="steps">
+        <div><b>01</b><div><strong>Você pede</strong><span>Pelo site ou WhatsApp, em menos de um minuto.</span></div></div>
+        <div><b>02</b><div><strong>A gente prensa</strong><span>Smash na chapa a 245°C só depois do pedido confirmado.</span></div></div>
+        <div><b>03</b><div><strong>Sai quente</strong><span>Entrega em Ponta Grossa em 30–45 min, ou retirada no balcão.</span></div></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn" href="#cardapio">Pedir agora</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 SELAGEM -->
+<section class="sear" id="selagem">
+  <div class="sear-bg">
+    <img src="chapa.jpg" alt="Smash burgers selando na chapa com chamas ao lado" data-parallax="0.12">
+    <div class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap sear-content">
+      <span class="eyebrow reveal">04 — A selagem</span>
+      <h2 class="display reveal">Fogo alto,<br><em>sem piedade</em></h2>
+      <p class="reveal">A bolinha de carne encontra a chapa fervente e é prensada com força: a superfície carameliza em segundos, criando aquela crosta escura e crocante que nenhum burger comum tem. Vira uma vez só. O queijo entra e derrete no vapor.</p>
+      <div class="sear-stats reveal">
+        <div><b><span data-count="245">0</span>°C</b><span>Chapa</span></div>
+        <div><b><span data-count="90">0</span>s</b><span>Tempo total</span></div>
+        <div><b><span data-count="1">0</span>×</b><span>Uma virada só</span></div>
+        <div><b><span data-count="100">0</span>%</b><span>Carne fresca do dia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 O SALÃO -->
+<section id="salao">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">05 — O salão</span>
+      <h2 class="display">Neon vermelho,<br>chapa aberta</h2>
+      <p>Balcão de frente pra chapa pra você ver seu smash nascer, mesas pra galera toda e aquele cheiro de carne selando que abraça quem entra.</p>
+      <div class="steps">
+        <div><b>◷</b><div><strong>Terça a domingo</strong><span>18h às 23h30 • sexta e sábado até 0h</span></div></div>
+        <div><b>◎</b><div><strong>Centro — Ponta Grossa, PR</strong><span>Estacionamento ao lado e espaço kids.</span></div></div>
+        <div><b>✦</b><div><strong>Grupos e aniversários</strong><span>Reserve a mesa grande dos seis irmãos.</span></div></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn ghost" href="#reserva">Reservar mesa</a></p>
+    </div>
+    <figure class="ph reveal"><img src="salao.jpg" alt="Salão da hamburgueria com neon vermelho e mesas" data-parallax="0.08">
+      <figcaption><small>05 — O salão</small>Senta que vem smash</figcaption></figure>
+  </div>
+</section>
+
+<!-- 06 O CORTE -->
+<section id="corte" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <div><span class="eyebrow">O corte</span><h2 class="display">Por dentro</h2></div>
+      <p>Cortamos no meio pra mostrar: cada ingrediente tem um papel, e nenhum está ali de enfeite.</p>
+    </div>
+    <div class="split">
+      <figure class="ph reveal"><img src="corte.jpg" alt="Burger cortado ao meio mostrando as camadas de carne, queijo, picles e salada" data-parallax="0.06">
+        <figcaption><small>06 — O corte</small>Sem truque</figcaption></figure>
+      <div class="cut-list reveal">
+        <div class="cut-item"><span class="dot">1</span><div><strong>Picles da casa</strong><span>Conserva própria, agridoce, fatiada grossa pra estalar na mordida.</span></div></div>
+        <div class="cut-item"><span class="dot">2</span><div><strong>Cheddar curado</strong><span>Derrete entre os dois smash e escorre pelas bordas crocantes.</span></div></div>
+        <div class="cut-item"><span class="dot">3</span><div><strong>Molho secreto</strong><span>Receita dos seis irmãos: defumado, levemente picante, impossível de copiar.</span></div></div>
+        <div class="cut-item"><span class="dot">4</span><div><strong>Salada fresca</strong><span>Alface crocante e tomate pra equilibrar o fogo da chapa.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 HISTÓRIA + RESERVA -->
+<section id="historia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">07</span>
+      <div><span class="eyebrow">A história</span><h2 class="display">Seis irmãos,<br>uma chapa</h2></div>
+      <p>Começou como churrasco de domingo na garagem da família. Hoje são seis irmãos, uma chapa que nunca esfria e a mesma regra: burger básico, nunca.</p>
+    </div>
+    <div class="timeline reveal">
+      <div><b>2018</b><strong>A garagem</strong><span>Primeiros smash prensados na chapa do pai, só pra família e vizinhos.</span></div>
+      <div><b>2020</b><strong>O food truck</strong><span>A fila dobrava a esquina nas feiras de Ponta Grossa.</span></div>
+      <div><b>2023</b><strong>A casa própria</strong><span>Salão com neon vermelho e chapa aberta no centro da cidade.</span></div>
+      <div><b>Hoje</b><strong>Seis na chapa</strong><span>Cada irmão comanda uma estação: prensa, queijo, molho, caixa…</span></div>
+    </div>
+
+    <div class="reserve reveal" id="reserva">
+      <div>
+        <span class="eyebrow">Reserva &amp; pedido</span>
+        <h3 class="display">Garanta seu lugar na chapa</h3>
+        <p>Reserve uma mesa ou faça seu pedido pra entrega. A gente confirma rapidinho no seu WhatsApp.</p>
+        <div class="info">
+          <span><b>Endereço:</b> Rua das Chamas, 600 — Centro, Ponta Grossa, PR</span>
+          <span><b>Horário:</b> Ter–Dom, 18h às 23h30</span>
+          <span><b>WhatsApp:</b> (42) 99999-9999</span>
+        </div>
+        <p style="margin-top:24px"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=hamburgueria+centro+Ponta+Grossa+PR">Ver no mapa ↗</a></p>
+      </div>
+      <form id="reserveForm">
+        <div class="mode" id="modeToggle">
+          <button type="button" class="sel" data-mode="Reserva de mesa">Reservar mesa</button>
+          <button type="button" data-mode="Pedido para entrega">Pedido p/ entrega</button>
+        </div>
+        <div class="field"><label for="rName">Seu nome</label><input id="rName" required placeholder="Ex.: Jonathan" autocomplete="name"></div>
+        <div class="field"><label for="rPeople">Pessoas</label>
+          <select id="rPeople"><option>2 pessoas</option><option>3 pessoas</option><option>4 pessoas</option><option>5 pessoas</option><option>6+ pessoas (mesa dos irmãos)</option></select></div>
+        <div class="field"><label for="rDate">Data</label><input id="rDate" type="date" required></div>
+        <div class="field"><label for="rTime">Horário</label>
+          <select id="rTime"><option>18h30</option><option>19h</option><option>19h30</option><option selected>20h</option><option>20h30</option><option>21h</option><option>21h30</option></select></div>
+        <div class="field full"><label for="rNote">Observação (opcional)</label><input id="rNote" placeholder="Aniversário, cadeira de bebê, sem picles…"></div>
+        <button class="btn" type="submit">Enviar pelo WhatsApp ↗</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#inicio"><b>6</b><span>Seis Irmãos<small>Burger • Smash</small></span></a>
+        <p>Esmagado, empilhado e selado a 245°C em Ponta Grossa. Nada de burger básico.</p>
+      </div>
+      <div><h4>Navegue</h4><ul>
+        <li><a href="#camadas">Cada camada</a></li><li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#selagem">A selagem</a></li><li><a href="#historia">A história</a></li></ul></div>
+      <div><h4>Funcionamento</h4><ul>
+        <li>Terça a domingo</li><li>18h às 23h30</li><li>Sex e sáb até 0h</li><li>Delivery 30–45 min</li></ul></div>
+      <div><h4>Contato</h4><ul>
+        <li><a href="https://wa.me/5542999999999" target="_blank" rel="noopener">WhatsApp (42) 99999-9999</a></li>
+        <li>Rua das Chamas, 600 — Centro</li><li>Ponta Grossa, PR</li></ul></div>
+    </div>
+    <div class="copy"><span>© Seis Irmãos Burger</span><span>Esmagado. Empilhado. Selado.</span></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Meu pedido">
+  <div class="drawer-head"><h3>Meu pedido</h3><button class="close" id="closeCart" aria-label="Fechar pedido">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><b id="cartTotal">R$ 0,00</b></div>
+    <button class="btn" id="checkout">Pedir pelo WhatsApp ↗</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
